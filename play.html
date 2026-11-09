@@ -1,11 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Play Living Facade: keep a 140-module green wall alive with a drone fleet, and let a language model propose moves.">
-<style>body{margin:0}</style>
-<title>Living Facade Playground</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Living Facade Instrument</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
@@ -135,17 +129,58 @@ details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 .codes { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 13.5px; }
 .codes dt { font: 500 12px/1.6 var(--mono); color: var(--refuse); }
 .codes dd { margin: 0; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+.evidence { display: grid; gap: 22px; border-top: 1.5px solid var(--ink); padding-top: 22px; }
+.evidence-head p { margin: 0; max-width: 66ch; }
+.badge { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 2px; }
+.badge.untested { border-color: var(--refuse); }
+.badge.example { border-color: var(--give); }
+.badge p { margin: 0; max-width: 80ch; }
+.ev-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .ev-grid { grid-template-columns: minmax(0, 1fr); } }
+.ev-col { display: grid; gap: 10px; min-width: 0; }
+.ev-col h3, .sweep h3 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 0; }
+.tablewrap { overflow-x: auto; }
+.ledger, .sweeptable, .rawtable { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.ledger th, .sweeptable th, .rawtable th { font: 400 12px/1.4 var(--mono); color: var(--muted); text-align: left; padding: 6px 10px 6px 6px; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+.ledger td, .sweeptable td, .rawtable td { padding: 6px 10px 6px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ledger td:nth-child(2) { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.ledger td:nth-child(3) { font-size: 12.5px; }
+.ledger tr.assumed td { background: color-mix(in srgb, var(--refuse) 13%, transparent); }
+.ledger tr.assumed td:nth-child(3) { color: var(--refuse); }
+.ledger tr.measured td:nth-child(3) { color: var(--ok); }
+.ledger tr.example td { background: color-mix(in srgb, var(--give) 14%, transparent); }
+.chartwrap svg { display: block; width: 100%; height: auto; }
+.chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); }
+.chart-key span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-key i { width: 18px; height: 0; border-top: 2px solid var(--ink); display: inline-block; }
+.chart-key i.toy { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--flow); }
+.chart-key i.oct2 { border-top: 2px dashed var(--muted); }
+.chart-key i.bench { width: 8px; height: 8px; border: 1.5px solid var(--give); border-radius: 50%; }
+.pill { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 2px; color: var(--ground); justify-self: start; }
+.pill.pass { background: var(--ok); }
+.pill.fail { background: var(--refuse); }
+.sweep { display: grid; gap: 12px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.sweep-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 14px; }
+.sweep-controls label { display: inline-flex; gap: 6px; align-items: center; }
+select { font: 13px var(--mono); color: var(--ink); background: var(--ground); border: 1px solid var(--rule); border-radius: 2px; padding: 6px 8px; }
+select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sweeptable td.best { font-weight: 500; background: color-mix(in srgb, var(--ok) 15%, transparent); }
+.sweeptable td:not(:first-child), .sweeptable th:not(:first-child) { font-family: var(--mono); font-size: 12.5px; }
+.prediction { margin: 0; padding: 10px 12px; background: var(--sheet); border-radius: 2px; max-width: 80ch; font-size: 14px; }
+.bench-form { display: grid; gap: 12px; padding-top: 12px; }
+.bench-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.seg.drying { flex-wrap: wrap; }
+.seg.drying button { font-family: var(--sans); font-size: 12.5px; padding: 8px 9px; }
 </style>
 
-<style>.sitebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--rule)}.sitebar .in{max-width:1180px;margin:0 auto;padding-inline:20px;display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap}.sitebar a{font:500 14px/1 var(--sans);color:var(--muted);text-decoration:none;padding-block:6px}.sitebar a:hover{color:var(--ink)}.sitebar .mk{font:600 17px/1 var(--display);color:var(--ink);margin-right:auto}</style>
-</head>
-<body>
-<header class="sitebar"><div class="in"><a class="mk" href="./">&larr; Living Facade</a><a href="./#how">How it works</a><a href="./#propose">Proposals</a><a href="./#brief">Brief</a></div></header>
 <main class="wrap">
   <header>
     <p class="eyebrow">Facade sketch · drone-tended green wall · south elevation</p>
     <h1>Living Facade</h1>
     <p class="lede">A 30&nbsp;m south facade carries <b>140 planted modules</b>. Sun, wind and pests dry and damage them a little every hour. A fleet of drones keeps them alive using <b>local rules only</b>: each drone sees just the modules within its sensing reach, takes the most urgent one nobody else has claimed, and flies back to the roof dock when its battery, water tank or fertilizer runs low. Tune the rules, then keep the wall at least <b>75% healthy</b> across a 14-day season.</p>
+    <p class="lede" style="margin-top:8px">The season below is already running. Try the sliders, then read the evidence panel under the wall: it shows which numbers came from a real felt module and which are still guesses.</p>
   </header>
 
   <section class="stage">
@@ -183,7 +218,7 @@ details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
           <button id="run" class="primary">Start season</button>
           <button id="reset">Reset</button>
         </div>
-        <div class="seg" role="group" aria-label="Simulation speed">
+        <div class="seg" id="speedSeg" role="group" aria-label="Simulation speed">
           <button data-speed="1" aria-pressed="true">1×</button>
           <button data-speed="3" aria-pressed="false">3×</button>
           <button data-speed="8" aria-pressed="false">8×</button>
@@ -206,6 +241,16 @@ details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
       </div>
 
       <div class="group">
+        <p class="label">Drying speed</p>
+        <div class="seg drying" id="dryingSeg" role="group" aria-label="Drying speed used by the season">
+          <button data-dry="line" aria-pressed="false">Oct 2 line</button>
+          <button data-dry="placeholder" aria-pressed="true">Placeholder</button>
+          <button data-dry="measured" aria-pressed="false" id="dryMeasured" disabled>Measured</button>
+        </div>
+        <p class="note" id="dryingNote" style="font-size:12.5px"></p>
+      </div>
+
+      <div class="group">
         <p class="label">Stress test</p>
         <div class="row">
           <button id="heat">Heatwave</button>
@@ -223,6 +268,80 @@ details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
         <div class="fleet" id="fleetList"></div>
       </div>
     </aside>
+  </section>
+
+  <section class="evidence" aria-labelledby="evidenceTitle">
+    <div class="evidence-head">
+      <p class="eyebrow">Evidence</p>
+      <h2 id="evidenceTitle">What this toy knows, and what it is guessing</h2>
+      <p>The toy claims that a sensing reach of five modules loses the fewest plants with six drones. That verdict depends on how fast a module dries, so this panel checks the drying rule against a textbook result and a real module.</p>
+    </div>
+    <div class="badge" id="validity" role="status"></div>
+    <div class="ev-grid">
+      <div class="ev-col">
+        <h3>Measured against simulated</h3>
+        <div class="seg" id="condSeg" role="group" aria-label="Condition shown in the chart">
+          <button data-cond="sun" aria-pressed="true">Full sun</button>
+          <button data-cond="shade" aria-pressed="false">Shade</button>
+        </div>
+        <div class="chartwrap" id="dryChart"></div>
+        <div class="chart-key" aria-label="Chart key">
+          <span><i></i>Textbook exponential</span>
+          <span><i class="toy"></i>Toy, one module, no drones</span>
+          <span><i class="oct2"></i>Oct 2 straight-line rule</span>
+          <span><i class="bench"></i>Bench readings, each run</span>
+        </div>
+        <span class="pill" id="knownPill"></span>
+        <dl class="readout" id="knownReadout"></dl>
+        <details id="rawDetails" hidden>
+          <summary>Raw bench readings</summary>
+          <div class="tablewrap" id="rawTable"></div>
+        </details>
+      </div>
+      <div class="ev-col">
+        <h3>Parameter ledger</h3>
+        <p class="note" id="ledgerCount"></p>
+        <div class="tablewrap" id="ledger"></div>
+      </div>
+    </div>
+
+    <div class="sweep">
+      <h3>Does the best reach move?</h3>
+      <p class="note">Each row runs whole seasons with six drones and a 40% water trigger, using the same random starts for every reach. Plants lost counts every time a module dies during the season, including modules the drones later revive. Reach is a planner setting, so a change in the best reach here comes from the drying speed, not from the wall itself. The shaded cell has the fewest plants lost, with ties going to the healthier wall. When the gap between two reaches is smaller than their ranges, the difference may be chance.</p>
+      <p class="prediction" id="predictionLine"></p>
+      <div class="sweep-controls">
+        <label for="sweepDays">Season
+          <select id="sweepDays"><option value="5" selected>5 days</option><option value="14">14 days</option></select>
+        </label>
+        <label for="sweepRuns">Seasons per reach
+          <select id="sweepRuns"><option value="6">6</option><option value="12" selected>12</option><option value="24">24</option></select>
+        </label>
+        <button id="sweepRun" class="primary">Compare reaches</button>
+        <span class="note" id="sweepStatus" role="status"></span>
+      </div>
+      <div class="tablewrap" id="sweepTable"></div>
+    </div>
+
+    <details id="benchDetails">
+      <summary>Add bench readings</summary>
+      <div class="bench-form">
+        <p class="note">One reading per line: run number, module (S or H), hours since soaking, weight in grams, and optionally that run's dry weight in grams. Each run needs a reading at hour 0. The boxes below give the dry weight for runs without a fifth column.</p>
+        <div class="bench-nums">
+          <label class="field" for="dryS">Dry weight, sun module (g)<input id="dryS" type="number" min="0" step="1" inputmode="decimal"></label>
+          <label class="field" for="dryH">Dry weight, shade module (g)<input id="dryH" type="number" min="0" step="1" inputmode="decimal"></label>
+          <label class="field" for="wiltG">Weight at first droop, sun module (g, optional)<input id="wiltG" type="number" min="0" step="1" inputmode="decimal"></label>
+        </div>
+        <label class="field" for="benchCsv">Readings
+          <textarea id="benchCsv" rows="8" spellcheck="false" placeholder="run,module,hours,grams&#10;1,S,0,___&#10;1,S,1,___&#10;1,H,0,___"></textarea>
+        </label>
+        <div class="row">
+          <button id="benchUse" class="primary">Use these readings</button>
+          <button id="benchExample">Show made-up example</button>
+          <button id="benchClear">Clear readings</button>
+        </div>
+        <p class="note" id="benchStatus" role="status"></p>
+      </div>
+    </details>
   </section>
 
   <section class="propose" aria-labelledby="proposeTitle">
@@ -366,6 +485,21 @@ function exposure(r, c, h) {
 }
 const cellName = c => `L${ROWS - c.r}·B${c.c + 1}`;
 
+// ---------- drying ----------
+// A wet module relaxes exponentially toward dry: its water loss is proportional to the water left.
+// The half-times below are for a sedge-grass module (species factor 1) in full sun and in shade or at night.
+// PLACEHOLDER matches the Oct 2 rate at 60% soil, so only the shape of the curve changes.
+const PLACEHOLDER = { sun: 12, shade: 50 };
+let dryMode = 'placeholder';
+let bench = null;
+const halfTimes = () => (dryMode === 'measured' && bench) ? { sun: bench.sun.mean, shade: bench.shade.mean } : PLACEHOLDER;
+const oct2Rate = (evap, light, heatM, windBoost) => 0.024 * evap * (0.35 + 1.1 * light) * heatM * windBoost;
+function waterLoss(m, evap, light, heatM, windBoost) {
+  if (dryMode === 'line') return oct2Rate(evap, light, heatM, windBoost);
+  const t = halfTimes();
+  return Math.LN2 * (1 / t.shade + (1 / t.sun - 1 / t.shade) * light) * evap * heatM * windBoost * m;
+}
+
 // ---------- state ----------
 let S;
 function pickSpecies(r) {
@@ -373,8 +507,8 @@ function pickSpecies(r) {
   if (rand() < 0.15) return 'ivy';
   return f < 0.3 ? 'sedum' : f < 0.7 ? 'grass' : 'fern';
 }
-function newState() {
-  rand = mulberry32((Math.random() * 1e9) | 0);
+function newState(opts = {}) {
+  rand = mulberry32(opts.seed ?? ((Math.random() * 1e9) | 0));
   const cells = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
     const sp = pickSpecies(r);
@@ -384,12 +518,14 @@ function newState() {
                  fruiting, fruit: fruiting ? rand() * 3 : 0, n: 0.35 + rand() * 0.6 });
   }
   S = { cells, drones: [], t: START_H, running: false, started: false, speed: S ? S.speed : 1,
-        trigger: +$('trigger').value / 100, reach: +$('reach').value,
+        trigger: opts.trigger ?? +$('trigger').value / 100, reach: opts.reach ?? +$('reach').value,
         water: 0, fert: 0, energy: 0, revived: 0,
-        done: { water: 0, feed: 0, treat: 0, revive: 0 }, proposals: [], marks: [], heat: 0, wind: 0.4, history: [], scoreSum: 0, scoreT: 0, over: false, sprays: [] };
-  setFleet(+$('fleet').value);
+        done: { water: 0, feed: 0, treat: 0, revive: 0 }, proposals: [], marks: [], heat: 0, wind: 0.4, history: [], scoreSum: 0, scoreT: 0, over: false, sprays: [],
+        deaths: 0, headless: !!opts.headless, endH: START_H + (opts.days ?? DAYS) * 24 };
+  setFleet(opts.fleet ?? +$('fleet').value);
   for (const c of cells) if (rand() < 0.18) c.m = 0.2 + rand() * 0.15;
   for (let i = 0; i < 3; i++) seedPest(0.14);
+  if (opts.headless) return;
   $('refusal').hidden = true;
   renderLog();
 }
@@ -595,8 +731,7 @@ function step(dt) {
   for (const c of S.cells) {
     if (c.dead) continue;
     const sp = SP[c.sp], top = 1 - c.r / (ROWS - 1);
-    const evap = 0.024 * sp.evap * (0.35 + 1.1 * s * exposure(c.r, c.c, h)) * heatM * (1 + 0.3 * S.wind * top);
-    c.m = Math.max(0, c.m - evap * dt);
+    c.m = Math.max(0, c.m - waterLoss(c.m, sp.evap, s * exposure(c.r, c.c, h), heatM, 1 + 0.3 * S.wind * top) * dt);
     const stress = Math.max(0, sp.wilt - c.m);
     // Struggling plants go dormant: below 30% health they lose health at half the rate.
     const hardy = c.health < 0.3 ? 0.5 : 1;
@@ -624,7 +759,7 @@ function step(dt) {
       if (c.health > 0.7 && c.growth > 0.5 && c.n >= FEED_TRIGGER) c.fruit = Math.min(5, c.fruit + 0.05 * s * dt);
       else if (c.health < 0.5) c.fruit = Math.max(0, c.fruit - 0.2 * dt);
     }
-    if (c.health <= 0) { c.dead = true; c.decay = false; c.health = 0; c.pest = 0; c.growth = 0; c.fruit = 0; }
+    if (c.health <= 0) { S.deaths++; c.dead = true; c.decay = false; c.health = 0; c.pest = 0; c.growth = 0; c.fruit = 0; }
   }
   if (rand() < 0.07 * dt) seedPest(0.06);
   if (rand() < 0.45 * heatM * dt) {
@@ -642,12 +777,14 @@ function step(dt) {
   if (!last || S.t - last.t >= 0.5) S.history.push({ t: S.t, v: hf });
   S.t += dt;
   if (hf < 0.35) endSeason(true);
-  else if (S.t >= END_H) endSeason(false);
+  else if (S.t >= S.endH) endSeason(false);
 }
 const healthyFrac = () => S.cells.filter(c => !c.dead && c.health > 0.5).length / S.cells.length;
 
 function endSeason(failed) {
-  S.over = true; S.running = false; $('run').textContent = 'Start season';
+  S.over = true; S.running = false; S.failed = failed;
+  if (S.headless) return;
+  $('run').textContent = 'Start season';
   const avg = S.scoreT ? S.scoreSum / S.scoreT : healthyFrac();
   const day = Math.floor((S.t - START_H) / 24) + 1;
   let title, text;
@@ -956,9 +1093,9 @@ $('run').addEventListener('click', () => {
 });
 $('reset').addEventListener('click', () => { newState(); $('endcard').hidden = true; $('run').textContent = 'Start season'; updatePanel(); });
 $('again').addEventListener('click', () => { newState(); $('endcard').hidden = true; S.running = true; $('run').textContent = 'Pause'; });
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('#speedSeg button').forEach(b => b.addEventListener('click', () => {
   S.speed = +b.dataset.speed;
-  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  document.querySelectorAll('#speedSeg button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
 }));
 $('fleet').addEventListener('input', e => { const n = +e.target.value; $('fleetOut').textContent = `${n} drone${n > 1 ? 's' : ''}`; setFleet(n); updatePanel(); });
 $('trigger').addEventListener('input', e => { S.trigger = +e.target.value / 100; $('triggerOut').textContent = e.target.value + '%'; });
@@ -1304,7 +1441,7 @@ function traceData() {
   const refused = S.proposals.filter(p => !p.ok), byCode = {};
   for (const p of refused) byCode[p.code] = (byCode[p.code] || 0) + 1;
   return {
-    clock: clock(), seasonScore: S.scoreT ? +(S.scoreSum / S.scoreT).toFixed(3) : null,
+    dryingSpeed: dryMode, halfTimesHours: dryMode === 'line' ? null : halfTimes(), clock: clock(), seasonScore: S.scoreT ? +(S.scoreSum / S.scoreT).toFixed(3) : null,
     healthy: cells.filter(c => !c.dead && c.health > 0.5).length, dead: cells.filter(c => c.dead).length, revived: S.revived,
     jobs: { ...S.done, total: jobs }, jobsPerDay: +(jobs / days).toFixed(1),
     coverage24h: +(visited / cells.length).toFixed(3),
@@ -1331,8 +1468,341 @@ $('copyTrace').addEventListener('click', async () => {
   $('traceStatus').textContent = ok ? 'Trace copied to the clipboard as JSON.' : 'Copy was blocked on this page.';
 });
 
+// ---------- evidence ----------
+// Recorded results and real measurements are written into the page here, so every viewer sees them.
+const MODULE_DESC = 'a planted felt module (basil)';
+// Bench test, Austin TX, Oct 31 – Nov 5, 2026: one basil felt module in full sun, one in shade,
+// weighed hourly for four hours, five runs each. Grams include the 25 g felt pocket; each run's
+// dry weight was taken before soaking that day, so it is the fifth column.
+const BENCH_RECORD = {
+  dryS: null, dryH: null, wiltG: null,
+  dates: { 1: 'Oct 31, 9 am–1 pm', 2: 'Nov 1, 2–6 pm', 3: 'Nov 2, 3–7 pm', 4: 'Nov 4, 10 am–2 pm', 5: 'Nov 5, 11 am–3 pm' },
+  csv: (() => {
+    const R = {
+      S: [[208, [393, 344, 305, 265, 235]], [163, [360, 336, 321, 312, 298]], [174, [355, 333, 310, 288, 264]], [138, [285, 255, 224, 194, 163]], [255, [407, 372, 334, 294, 264]]],
+      H: [[203, [394, 375, 356, 348, 337]], [162, [358, 352, 345, 338, 330]], [170, [351, 340, 336, 327, 332]], [136, [282, 271, 258, 239, 225]], [250, [406, 383, 359, 337, 314]]],
+    };
+    const lines = ['run,module,hours,grams,dry'];
+    for (const m of ['S', 'H']) R[m].forEach(([dry, ws], i) => ws.forEach((g, h) => lines.push(`${i + 1},${m},${h},${g},${dry}`)));
+    return lines.join('\n');
+  })(),
+};
+const PREDICTION = { date: 'Nov 4, 2026', text: 'With 6 drones over a 5-day season, the best reach will move from 5 to 4, and about 40 of 140 modules will die. Early readings suggest a felt module dries much faster than the placeholder, so drones will be stretched and staying close should pay off.',
+  result: { date: 'Nov 9, 2026', text: 'Missed. With the measured drying speed, every reach loses 117 to 130 of 140 modules and the ranges overlap, so no reach is clearly best (reach 2 is lowest, at 117). Six drones cannot keep up at any reach; the fleet, not the reach, is what limits the wall.' } };
+const DRONE_SPEC = { name: 'DJI Matrice 4 Series', flightMin: 49, payload: '200 g max payload, 21 m/s', source: 'enterprise.dji.com/matrice-4-series/specs; flight time measured with no payload or wind' };
+// Recorded Nov 4, 2026: 12 seasons per reach, six drones, 40% water trigger, seeds 1000–1011.
+const sweepRows = rows => rows.map(([reach, mean, min, max, score]) => ({ reach, mean, min, max, score }));
+const RECORDED = {
+  line: {
+    5: { runs: 12, rows: sweepRows([[2,38.08,30,50,.933],[3,22.83,13,29,.967],[4,16.08,10,25,.982],[5,16.33,6,23,.981],[6,16.42,8,25,.98],[7,17.5,9,35,.973],[8,16.17,8,22,.974],[9,17.17,11,39,.97],[10,17.42,11,33,.968],[11,21.08,9,45,.962],[12,22.5,11,34,.958],[13,21.17,7,34,.962],[14,21.42,7,34,.962],[15,21.17,7,34,.961]]) },
+    14: { runs: 12, rows: sweepRows([[2,133,114,161,.901],[3,87.33,61,121,.947],[4,54.83,42,75,.973],[5,71.42,42,110,.957],[6,77,59,113,.951],[7,102,44,188,.927],[8,89.75,48,133,.933],[9,108.83,40,175,.919],[10,116.92,59,155,.915],[11,141.67,78,192,.9],[12,144.5,75,188,.898],[13,133.67,82,183,.904],[14,133.5,93,183,.905],[15,142.33,93,183,.901]]) },
+  },
+  placeholder: {
+    5: { runs: 12, rows: sweepRows([[2,31.25,22,43,.966],[3,17.75,11,24,.984],[4,9.92,3,19,.989],[5,6.25,2,11,.991],[6,4.25,0,8,.991],[7,4.92,2,9,.99],[8,5.67,1,13,.991],[9,6.17,1,12,.99],[10,8.5,4,18,.989],[11,9.92,3,18,.989],[12,9.33,3,17,.989],[13,9.33,4,16,.989],[14,10.25,5,16,.989],[15,10.25,5,16,.989]]) },
+    14: { runs: 12, rows: sweepRows([[2,91.5,79,113,.961],[3,51.5,38,74,.983],[4,27.92,21,42,.989],[5,19.58,11,27,.99],[6,15.5,9,27,.99],[7,18.25,7,27,.99],[8,23.75,13,39,.989],[9,24.17,12,34,.989],[10,27,19,42,.988],[11,31.92,18,45,.988],[12,35.5,19,68,.987],[13,34.17,21,57,.988],[14,32.83,18,49,.988],[15,32.83,18,49,.988]]) },
+  },
+  // Recorded Nov 9, 2026 with the bench readings above (half-times 3.2 h sun, 10.9 h shade), same seeds.
+  // Means to one decimal and health to the whole percent, as read off the page.
+  measured: {
+    5: { runs: 12, rows: sweepRows([[2,117.3,110,127,.65],[3,122.9,111,137,.68],[4,126.6,120,140,.66],[5,126.3,121,138,.67],[6,125.1,113,135,.67],[7,129.9,120,146,.66],[8,123.8,115,138,.67],[9,126.3,117,135,.66],[10,123.2,112,139,.66],[11,124.3,111,133,.66],[12,124.3,111,134,.67],[13,123.7,111,134,.66],[14,123.7,111,134,.66],[15,123.7,111,134,.66]]) },
+  },
+};
+const sweeps = JSON.parse(JSON.stringify(RECORDED));
+window.livingFacadeSweeps = sweeps;
+let benchExample = false, cond = 'sun';
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const fmtH = v => `${v >= 10 ? v.toFixed(0) : v.toFixed(1)} h`;
+
+// A fifth column, if present, is that run's own dry weight (weighed before soaking that day).
+// It overrides the dry-weight boxes, which then only fill in for runs without one.
+function parseBench(csv, dryS, dryH) {
+  const runs = {};
+  const lines = csv.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line || /^run/i.test(line)) continue;
+    const [run, mod, hours, grams, dryCol] = line.split(/[,\t]/).map(x => x.trim());
+    const h = Number(hours), g = Number(grams), m = String(mod).toUpperCase();
+    const dr = dryCol === undefined || dryCol === '' ? null : Number(dryCol);
+    const c = m === 'S' || m === 'SUN' ? 'sun' : m === 'H' || m === 'SHADE' ? 'shade' : null;
+    if (!run || !c || !Number.isFinite(h) || !Number.isFinite(g) || h < 0 || g <= 0 || (dr !== null && !(dr > 0))) return { error: `Line ${i + 1} should read like 1,S,2,640 or 1,S,2,640,410. It reads "${line}".` };
+    const R = (runs[`${c}:${run}`] = runs[`${c}:${run}`] || { cond: c, run, pts: [] });
+    if (dr !== null) R.dry = dr;
+    R.pts.push({ h, g });
+  }
+  const out = { sun: { runs: [] }, shade: { runs: [] }, points: [], dry: { sun: dryS, shade: dryH } };
+  for (const R of Object.values(runs)) {
+    R.pts.sort((a, b) => a.h - b.h);
+    const dry = R.dry ?? out.dry[R.cond], first = R.pts[0], name = `${R.cond === 'sun' ? 'Sun' : 'Shade'} run ${R.run}`;
+    if (!(dry > 0)) return { error: `${name} needs a dry weight: fill in the box above, or add it as a fifth column.` };
+    if (first.h !== 0) return { error: `${name} needs a reading at hour 0.` };
+    if (first.g <= dry) return { error: `${name} starts at or below the dry weight.` };
+    let sxy = 0, sxx = 0;
+    for (const p of R.pts) {
+      p.f = (p.g - dry) / (first.g - dry);
+      out.points.push({ cond: R.cond, run: R.run, h: p.h, g: p.g, f: p.f });
+      if (p.h > 0 && p.f > 0) { sxy += p.h * Math.log(p.f); sxx += p.h * p.h; }
+    }
+    // Least-squares line through the origin of ln(fraction left) against hours; its slope is -k.
+    const k = sxx ? -sxy / sxx : 0;
+    if (!(k > 0)) return { error: `${name} shows no water loss, so it has no half-time.` };
+    out[R.cond].runs.push({ run: R.run, t: Math.LN2 / k, hours: R.pts[R.pts.length - 1].h, w0: first.g, dry });
+  }
+  for (const c of ['sun', 'shade']) {
+    const r = out[c].runs;
+    if (!r.length) return { error: `Add at least one ${c} run.` };
+    const ts = r.map(x => x.t);
+    out[c].mean = ts.reduce((a, b) => a + b, 0) / ts.length;
+    out[c].min = Math.min(...ts); out[c].max = Math.max(...ts);
+    out[c].spread = (out[c].max - out[c].min) / 2 / out[c].mean;
+  }
+  return out;
+}
+
+function applyBench(result, isExample, wiltG) {
+  bench = result; benchExample = isExample;
+  if (bench) bench.wiltG = wiltG > 0 ? wiltG : null;
+  $('dryMeasured').disabled = !bench;
+  if (!bench && dryMode === 'measured') setDry('placeholder'); else renderEvidence();
+}
+function setDry(mode) {
+  dryMode = mode;
+  document.querySelectorAll('#dryingSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dry === mode ? 'true' : 'false'));
+  newState(); $('endcard').hidden = true; S.running = true; S.started = true; $('run').textContent = 'Pause';
+  renderEvidence(); updatePanel();
+}
+
+// One module, no drones, constant light: the same waterLoss() the season uses.
+function toyModule(light, hours) {
+  const dt = 0.05, out = [{ h: 0, f: 1 }];
+  let m = 1, sinceSample = 0;
+  for (let t = dt; t <= hours + 1e-9; t += dt) {
+    m = Math.max(0, m - waterLoss(m, 1, light, 1, 1) * dt);
+    sinceSample += dt;
+    if (sinceSample >= hours / 240 - 1e-9) { out.push({ h: t, f: m }); sinceSample = 0; }
+  }
+  return out;
+}
+function renderChart() {
+  const light = cond === 'sun' ? 1 : 0, shown = halfTimes()[cond];
+  const pts = bench ? bench.points.filter(p => p.cond === cond) : [];
+  const maxBench = pts.length ? Math.max(...pts.map(p => p.h)) : 0;
+  const xMax = Math.ceil(Math.max(shown * 2, maxBench + 1, 8) / 4) * 4;
+  const W = 640, H = 320, L = 52, R = 16, T = 14, B = 44;
+  const x = h => L + h / xMax * (W - L - R), y = f => T + (1 - f) * (H - T - B);
+  const step = xMax <= 24 ? 4 : xMax <= 60 ? 12 : 24;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fraction of water left in a module over time in ${cond === 'sun' ? 'full sun' : 'shade'}">`;
+  for (const f of [0, .25, .5, .75, 1]) s += `<line x1="${L}" x2="${W - R}" y1="${y(f)}" y2="${y(f)}" stroke="var(--rule)" stroke-width="1"/><text x="${L - 8}" y="${y(f) + 4}" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--muted)">${f * 100}%</text>`;
+  for (let h = 0; h <= xMax; h += step) s += `<line x1="${x(h)}" x2="${x(h)}" y1="${y(0)}" y2="${y(0) + 5}" stroke="var(--muted)"/><text x="${x(h)}" y="${y(0) + 20}" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--muted)">${h}</text>`;
+  s += `<text x="${W - R}" y="${H - 6}" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--muted)">hours since soaking</text>`;
+  // half-time marker
+  s += `<line x1="${x(shown)}" x2="${x(shown)}" y1="${y(.5)}" y2="${y(0)}" stroke="var(--ink)" stroke-dasharray="2 3"/><text x="${x(shown) + 6}" y="${y(.5) - 8}" font-family="var(--mono)" font-size="12" fill="var(--ink)">half-time ${fmtH(shown)}</text>`;
+  // Oct 2 straight line
+  const rate = oct2Rate(1, light, 1, 1), zero = Math.min(xMax, 1 / rate);
+  s += `<line x1="${x(0)}" y1="${y(1)}" x2="${x(zero)}" y2="${y(1 - rate * zero)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  // textbook
+  let d = '';
+  for (let i = 0; i <= 120; i++) { const h = xMax * i / 120; d += `${i ? 'L' : 'M'}${x(h).toFixed(1)} ${y(Math.pow(.5, h / shown)).toFixed(1)}`; }
+  s += `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  // toy samples
+  const toy = toyModule(light, xMax);
+  const every = Math.max(1, Math.floor(toy.length / 16));
+  toy.forEach((p, i) => { if (i % every === 0) s += `<circle cx="${x(p.h).toFixed(1)}" cy="${y(p.f).toFixed(1)}" r="3.5" fill="var(--flow)"/>`; });
+  // bench: spread bar per hour, then each run's reading
+  const byHour = {};
+  for (const p of pts) (byHour[p.h] = byHour[p.h] || []).push(p.f);
+  for (const [h, fs] of Object.entries(byHour)) if (fs.length > 1) s += `<line x1="${x(+h)}" x2="${x(+h)}" y1="${y(clamp(Math.max(...fs), 0, 1))}" y2="${y(clamp(Math.min(...fs), 0, 1))}" stroke="var(--give)" stroke-width="2"/>`;
+  for (const p of pts) s += `<circle cx="${x(p.h).toFixed(1)}" cy="${y(clamp(p.f, 0, 1)).toFixed(1)}" r="4" fill="var(--ground)" stroke="var(--give)" stroke-width="1.5"/>`;
+  $('dryChart').innerHTML = s + '</svg>';
+
+  // known-result readout, for the condition on screen
+  const nearest = (arr, h) => arr.reduce((a, b) => Math.abs(b.h - h) < Math.abs(a.h - h) ? b : a);
+  const toyAt = nearest(toy, shown).f;
+  let gap = 0;
+  for (const p of toy) gap = Math.max(gap, Math.abs(p.f - Math.pow(.5, p.h / shown)));
+  const pass = gap < 0.02;
+  const pill = $('knownPill');
+  pill.className = `pill ${pass ? 'pass' : 'fail'}`;
+  pill.textContent = pass ? 'Known result reproduced' : 'Known result not reproduced';
+  const rows = [
+    ['Textbook water left at half-time', '50.0%'],
+    ['Toy water left at half-time', `${(toyAt * 100).toFixed(1)}%`],
+    ['Largest gap, toy vs textbook', `${(gap * 100).toFixed(1)} points`],
+    ['Oct 2 rule at the same moment', `${(Math.max(0, 1 - rate * shown) * 100).toFixed(1)}%`],
+  ];
+  if (bench) {
+    const b = bench[cond];
+    rows.push([benchExample ? 'Made-up half-time' : 'Measured half-time', `${fmtH(b.mean)} (${fmtH(b.min)} to ${fmtH(b.max)}, ${b.runs.length} run${b.runs.length > 1 ? 's' : ''})`]);
+  }
+  $('knownReadout').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+}
+function renderValidity() {
+  const el = $('validity');
+  if (!bench) {
+    el.className = 'badge untested';
+    el.innerHTML = `<p class="label">Validity</p><p><b>Untested against a real module.</b> ${dryMode === 'line' ? 'This is the Oct 2 straight-line rule, which does not match the textbook curve.' : 'The drying rule matches the textbook shape, but its speed is a placeholder.'} Treat every verdict below as a sketch.</p>`;
+    return;
+  }
+  const n = Math.min(bench.sun.runs.length, bench.shade.runs.length);
+  const hrs = bench.sun.runs.concat(bench.shade.runs).map(r => r.hours);
+  const err = Math.max(bench.sun.spread, bench.shade.spread) * 100;
+  el.className = `badge ${benchExample ? 'example' : ''}`;
+  el.innerHTML = `<p class="label">${benchExample ? 'Validity · made-up example, not measurements' : 'Validity'}</p><p>Checked for ${MODULE_DESC} in sun and shade, ${n} run${n > 1 ? 's' : ''} per condition, ${Math.min(...hrs) === Math.max(...hrs) ? Math.min(...hrs) : `${Math.min(...hrs)} to ${Math.max(...hrs)}`} hours long. Half-time spread ±${err.toFixed(0)}%. Outside this range, and for the toy's four species: <b>untested</b>.${n < 5 ? ` The brief asks for five runs per condition; this has ${n}.` : ''}</p>`;
+}
+function renderLedger() {
+  const t = halfTimes(), real = dryMode === 'measured' && bench;
+  const dryTag = real ? (benchExample ? 'example, made up' : 'measured') : 'assumed';
+  const rows = dryMode === 'line'
+    ? [['Water lost per hour', '0.8–3.5%', 'assumed']]
+    : [['Drying half-time, full sun', fmtH(t.sun), dryTag], ['Drying half-time, shade', fmtH(t.shade), dryTag]];
+  if (dryMode !== 'line') rows.push(['Drying shape', 'exponential', 'sourced: A3 brief, known results']);
+  else rows.push(['Drying shape', 'straight line', 'assumed']);
+  rows.push(
+    ['Half-times apply to all four species', 'scaled', 'assumed'],
+    ['Species drying factor: sedum, sedge, ivy, fern', '0.55, 1, 0.8, 1.3', 'assumed'],
+    ['Wilting point: sedum, sedge, ivy, fern', '14, 24, 22, 34%', 'assumed'],
+  );
+  if (bench && bench.wiltG) {
+    const w0 = bench.sun.runs.reduce((a, r) => a + r.w0, 0) / bench.sun.runs.length;
+    rows.push(['Basil wilting point (not used by the toy)', `${(((bench.wiltG - bench.dry.sun) / (w0 - bench.dry.sun)) * 100).toFixed(0)}%`, benchExample ? 'example, made up' : 'measured']);
+  }
+  rows.push(
+    ['Soil added per watering', '65 points', 'assumed'],
+    ['Water tank, dose', '18 L, 3 L', 'assumed'],
+    ['Fertilizer hopper, dose', '4 kg, 0.5 kg', 'assumed'],
+    ['Drone speed', '5 modules/h', 'assumed'],
+    ['Battery used per module flown', '1.1% or more', 'assumed'],
+    ['Battery recharge', '70% per hour', 'assumed'],
+    ['Battery reserve: drone flies home below', '20%', 'assumed'],
+  );
+  rows.push(DRONE_SPEC
+    ? [`Real drone for comparison: ${DRONE_SPEC.name}`, `${DRONE_SPEC.flightMin} min, ${DRONE_SPEC.payload}`, `sourced: ${DRONE_SPEC.source}`]
+    : ['Real drone for comparison', 'not sourced yet', 'assumed']);
+  rows.push(
+    ['Natural decay, pest spread', 'chance per hour', 'assumed'],
+    ['Fleet size, sensing reach, water trigger', '6, 5, 40%', 'setting'],
+    ['Facade grid', '14 × 10 modules', 'setting'],
+  );
+  const cls = tag => tag.startsWith('assumed') ? 'assumed' : tag.startsWith('measured') ? 'measured' : tag.startsWith('example') ? 'example' : '';
+  $('ledger').innerHTML = `<table class="ledger"><thead><tr><th scope="col">Number</th><th scope="col">Value</th><th scope="col">Tag</th></tr></thead><tbody>${rows.map(([a, b, c]) => `<tr class="${cls(c)}"><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>`;
+  const count = k => rows.filter(r => r[2].startsWith(k)).length;
+  $('ledgerCount').textContent = `${count('measured')} measured · ${count('sourced')} sourced · ${count('assumed')} assumed, shown in red. Settings are choices, not claims about the world.`;
+}
+function renderRaw() {
+  $('rawDetails').hidden = !bench;
+  if (!bench) { $('rawTable').innerHTML = ''; return; }
+  const runsRows = ['sun', 'shade'].flatMap(c => bench[c].runs.map(r => `<tr><td>${c}</td><td>${esc(r.run)}${BENCH_RECORD && BENCH_RECORD.dates && !benchExample ? ` · ${esc(BENCH_RECORD.dates[r.run] || '')}` : ''}</td><td>${r.dry} g</td><td>${r.w0} g</td><td>${r.hours} h</td><td>${fmtH(r.t)}</td></tr>`)).join('');
+  const raw = bench.points.map(p => `<tr><td>${p.cond}</td><td>${esc(p.run)}</td><td>${p.h}</td><td>${p.g}</td><td>${(p.f * 100).toFixed(0)}%</td></tr>`).join('');
+  $('rawTable').innerHTML = `<table class="rawtable"><thead><tr><th>Module</th><th>Run</th><th>Dry</th><th>Soaked</th><th>Length</th><th>Half-time</th></tr></thead><tbody>${runsRows}</tbody></table><br><table class="rawtable"><thead><tr><th>Module</th><th>Run</th><th>Hours</th><th>Grams</th><th>Water left</th></tr></thead><tbody>${raw}</tbody></table>`;
+}
+function renderSweep() {
+  const days = $('sweepDays').value;
+  const modes = [['line', 'Oct 2 line'], ['placeholder', 'Placeholder'], ['measured', benchExample ? 'Example' : 'Measured']].filter(([m]) => sweeps[m] && sweeps[m][days]);
+  $('predictionLine').innerHTML = PREDICTION ? `<b>Prediction written ${esc(PREDICTION.date)}, before the measured drying speed went in:</b> ${esc(PREDICTION.text)}${PREDICTION.result ? `<br><br><b>Result, ${esc(PREDICTION.result.date)}:</b> ${esc(PREDICTION.result.text)}` : ''}` : 'No prediction recorded yet. It has to be written and dated before the measured drying speed goes in.';
+  if (!modes.length) { $('sweepTable').innerHTML = '<p class="note">No comparison for this season length yet. Press Compare reaches.</p>'; return; }
+  const best = {};
+  for (const [m] of modes) best[m] = sweeps[m][days].rows.reduce((a, b) => (b.mean < a.mean || (b.mean === a.mean && b.score > a.score)) ? b : a).reach;
+  const reaches = sweeps[modes[0][0]][days].rows.map(r => r.reach);
+  const head = modes.map(([m, n]) => `<th scope="col">${n}, ${sweeps[m][days].runs} seasons</th>`).join('');
+  const body = reaches.map(reach => `<tr><td>${reach}</td>${modes.map(([m]) => {
+    const r = sweeps[m][days].rows.find(x => x.reach === reach);
+    return `<td class="${best[m] === reach ? 'best' : ''}">${r.mean.toFixed(1)} lost (${r.min}–${r.max}) · ${(r.score * 100).toFixed(0)}% healthy</td>`;
+  }).join('')}</tr>`).join('');
+  $('sweepTable').innerHTML = `<table class="sweeptable"><thead><tr><th scope="col">Reach</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function renderEvidence() {
+  renderChart(); renderValidity(); renderLedger(); renderRaw(); renderSweep();
+  $('dryingNote').textContent = dryMode === 'line' ? 'The Oct 2 rule: water falls in a straight line.'
+    : dryMode === 'measured' ? `${benchExample ? 'Made-up example' : 'Measured'} half-times: ${fmtH(halfTimes().sun)} sun, ${fmtH(halfTimes().shade)} shade.`
+    : `Exponential, with guessed half-times of ${PLACEHOLDER.sun} h sun and ${PLACEHOLDER.shade} h shade.`;
+}
+
+// Run one whole season off screen, then put the live season back exactly as it was.
+function runSeason(reach, seed, days, mode) {
+  const keepS = S, keepRand = rand, keepMode = dryMode;
+  dryMode = mode;
+  newState({ headless: true, seed, reach, days, fleet: 6, trigger: 0.4 });
+  while (!S.over) step(0.05);
+  const res = { lost: S.deaths, score: S.scoreT ? S.scoreSum / S.scoreT : 0 };
+  S = keepS; rand = keepRand; dryMode = keepMode;
+  return res;
+}
+let sweeping = false;
+$('sweepRun').addEventListener('click', () => {
+  if (sweeping) return;
+  sweeping = true; $('sweepRun').disabled = true;
+  const days = +$('sweepDays').value, runs = +$('sweepRuns').value, mode = dryMode;
+  const rows = [], reaches = []; for (let r = 2; r <= 15; r++) reaches.push(r);
+  let ri = 0, si = 0, acc = [];
+  const started = performance.now();
+  const tick = () => {
+    const budget = performance.now() + 30;
+    while (performance.now() < budget && ri < reaches.length) {
+      acc.push(runSeason(reaches[ri], 1000 + si, days, mode));
+      if (++si === runs) {
+        const lost = acc.map(a => a.lost);
+        rows.push({ reach: reaches[ri], mean: lost.reduce((a, b) => a + b, 0) / runs, min: Math.min(...lost), max: Math.max(...lost), score: acc.reduce((a, b) => a + b.score, 0) / runs });
+        acc = []; si = 0; ri++;
+      }
+    }
+    if (ri < reaches.length) {
+      $('sweepStatus').textContent = `Running reach ${reaches[ri]} of 15…`;
+      setTimeout(tick, 0);
+    } else {
+      (sweeps[mode] = sweeps[mode] || {})[days] = { runs, rows };
+      sweeping = false; $('sweepRun').disabled = false;
+      $('sweepStatus').textContent = `Finished in ${((performance.now() - started) / 1000).toFixed(1)} s.`;
+      renderSweep();
+    }
+  };
+  tick();
+});
+$('sweepDays').addEventListener('change', renderSweep);
+document.querySelectorAll('#condSeg button').forEach(b => b.addEventListener('click', () => {
+  cond = b.dataset.cond;
+  document.querySelectorAll('#condSeg button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  renderChart();
+}));
+document.querySelectorAll('#dryingSeg button').forEach(b => b.addEventListener('click', () => { if (!b.disabled) setDry(b.dataset.dry); }));
+function benchStatus(text, isErr) { const el = $('benchStatus'); el.textContent = text; el.classList.toggle('err', !!isErr); }
+$('benchUse').addEventListener('click', () => {
+  const r = parseBench($('benchCsv').value, +$('dryS').value, +$('dryH').value);
+  if (r.error) { benchStatus(r.error, true); return; }
+  applyBench(r, false, +$('wiltG').value);
+  benchStatus(`Using ${r.points.length} readings in this tab. Half-times: ${fmtH(r.sun.mean)} sun, ${fmtH(r.shade.mean)} shade. Press Measured to run the season with them.`);
+});
+$('benchExample').addEventListener('click', () => {
+  // Invented readings so the panel can be previewed. They are labelled as made up everywhere they appear.
+  const noise = mulberry32(7), lines = ['run,module,hours,grams'];
+  for (let run = 1; run <= 5; run++) for (const [m, t, dry] of [['S', 8, 400], ['H', 20, 400]]) {
+    const w0 = 700 + Math.round(noise() * 30), tr = t * (0.9 + noise() * 0.2);
+    for (let h = 0; h <= 4; h++) lines.push(`${run},${m},${h},${Math.round(dry + (w0 - dry) * Math.pow(.5, h / tr))}`);
+  }
+  $('dryS').value = 400; $('dryH').value = 400; $('wiltG').value = ''; $('benchCsv').value = lines.join('\n');
+  applyBench(parseBench($('benchCsv').value, 400, 400), true, 0);
+  benchStatus('Showing made-up numbers, for preview only. Clear them before using real readings.');
+});
+$('benchClear').addEventListener('click', () => {
+  $('dryS').value = ''; $('dryH').value = ''; $('wiltG').value = ''; $('benchCsv').value = '';
+  delete sweeps.measured;
+  applyBench(null, false, 0);
+  benchStatus('Readings cleared.');
+});
+
 // ---------- loop ----------
 newState();
+if (BENCH_RECORD) {
+  const r = parseBench(BENCH_RECORD.csv, BENCH_RECORD.dryS, BENCH_RECORD.dryH);
+  if (!r.error) {
+    $('dryS').value = BENCH_RECORD.dryS ?? ''; $('dryH').value = BENCH_RECORD.dryH ?? ''; $('wiltG').value = BENCH_RECORD.wiltG || ''; $('benchCsv').value = BENCH_RECORD.csv;
+    bench = r; bench.wiltG = BENCH_RECORD.wiltG || null; $('dryMeasured').disabled = false;
+    // Open on the measured drying speed: it is the grounded state of the instrument.
+    dryMode = 'measured';
+    document.querySelectorAll('#dryingSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dry === 'measured' ? 'true' : 'false'));
+    benchStatus(`Recorded bench test loaded: ${r.points.length} readings, half-times ${fmtH(r.sun.mean)} sun, ${fmtH(r.shade.mean)} shade.`);
+  }
+}
+renderEvidence();
 $('fleetOut').textContent = `${$('fleet').value} drones`;
 $('triggerOut').textContent = $('trigger').value + '%';
 $('reachOut').textContent = `${$('reach').value} modules`;
@@ -1357,5 +1827,5 @@ requestAnimationFrame(frame);
 })();
 </script>
 
-</body>
-</html>
+
+</body></html>
